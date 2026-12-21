@@ -10,6 +10,7 @@ use CylleneDigital\SyliusTarteaucitronPlugin\Sylius\Provider\ConsentConfiguratio
 use CylleneDigital\SyliusTarteaucitronPlugin\Sylius\Provider\ResolvedConsent;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Contracts\Service\ResetInterface;
 use Twig\Environment;
 
 /**
@@ -98,7 +99,8 @@ final class ShopTemplateRenderingTest extends KernelTestCase
         self::bootKernel();
         $container = self::getContainer();
 
-        $provider = $this->createMock(ConsentConfigurationProviderInterface::class);
+        // The container resets its services between kernels, a replaced one included.
+        $provider = $this->createMockForIntersectionOfInterfaces([ConsentConfigurationProviderInterface::class, ResetInterface::class]);
         $provider->method('resolve')->willReturn($consent);
         $container->set('cyllene_digital_sylius_tarteaucitron.provider.consent', $provider);
         $container->set('cyllene_digital_sylius_tarteaucitron.csp.script_nonce_provider', new StaticScriptNonceProvider($nonce));
