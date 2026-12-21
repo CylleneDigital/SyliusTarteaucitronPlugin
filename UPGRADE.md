@@ -19,3 +19,8 @@ container is compiled.
 - **tarteaucitron.js 1.36.0**: the library now asks for consent before loading Crisp (`crisp`
   moved to `needConsent: true`). A shop with Crisp enabled no longer shows the chat until the
   visitor accepts the service.
+- **tarteaucitron.js 1.39.0**: fixes a stored XSS
+  ([GHSA-mq79-9x3w-997j](https://github.com/AmauriC/tarteaucitron.js/security/advisories/GHSA-mq79-9x3w-997j)):
+  HTML written by a user, even sanitized, could make the library load a service the shop never
+  enabled. The fix only reaches visitors once `assets:install` has published the new files; a theme
+  that loads its own copy of the library has to update that copy.
