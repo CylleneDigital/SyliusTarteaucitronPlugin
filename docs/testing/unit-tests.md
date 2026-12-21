@@ -137,11 +137,11 @@ Form `getData()` is narrowed once in the DataMapper (`is_string`).
 GitHub workflows:
 
 - `.github/workflows/build.yaml` - on push to `main`, pull requests, releases and weekly. Matrix:
-  Sylius `~2.1.0` / `~2.2.0` / `~2.3.0` × PHP 8.2 to 8.5 × Symfony `^7.4` / `^8.0` on MySQL 8.4, within
+  Sylius `~2.2.0` / `~2.3.0` × PHP 8.2 to 8.5 × Symfony `^7.4` / `^8.0` on MySQL 8.4, within
   what each line supports (Symfony 8 from Sylius 2.3 and PHP 8.4; Sylius 2.3 from PHP 8.3), plus
   Sylius `~2.3.0` / PHP 8.4 / Symfony `^8.0` on MariaDB 11.4 and on PostgreSQL 17. Before Sylius
-  2.3, the job requires Behat 3 first: Sylius 2.1 / 2.2 declare their Behat steps in annotations,
-  which Behat 4 no longer reads; it also caps `doctrine/orm` below 3.7 there (their mappings fail
+  2.3, the job requires Behat 3 first: Sylius 2.2 declares its Behat steps in annotations,
+  which Behat 4 no longer reads; it also caps `doctrine/orm` below 3.7 there (its mappings fail
   that version's validation). On Sylius 2.3, it caps API Platform below 5.1, which makes Sylius'
   container invalid (Sylius#19440). Each job: unit
   tests, `composer validate --strict`, `lint:container`, `lint:twig templates`,

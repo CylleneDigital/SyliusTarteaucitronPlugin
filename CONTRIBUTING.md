@@ -179,7 +179,7 @@ merged:
 
 | Check | What it covers |
 |---|---|
-| **`Build complete`** | Every job of the matrix (Sylius ~2.1 / ~2.2 / ~2.3 × PHP 8.2–8.5 × Symfony ^7.4 / ^8.0 on MySQL 8.4, within what each Sylius supports, plus MariaDB 11.4 and PostgreSQL 17) passed the CI checks below |
+| **`Build complete`** | Every job of the matrix (Sylius ~2.2 / ~2.3 × PHP 8.2–8.5 × Symfony ^7.4 / ^8.0 on MySQL 8.4, within what each Sylius supports, plus MariaDB 11.4 and PostgreSQL 17) passed the CI checks below |
 | **`Composer audit`** | known vulnerabilities in dependencies |
 
 ## What has to pass before a pull request

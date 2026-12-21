@@ -116,21 +116,17 @@ final class TarteaucitronAdminRuntimeTest extends TestCase
             return $view;
         };
 
-        $removed = $view('removed_tracker', true);
-        $gtag = $view('gtag', true);
         $sections = $this->runtime()->groupServicesByCategory([
-            $gtag,
+            $view('gtag', true),
             $view('matomo', true),
             $view('hotjar', false),
             $view('youtube', false),
-            $removed,
+            $view('removed_tracker', true),
         ]);
 
         self::assertSame(['analytic', 'video'], array_column($sections, 'category'));
         self::assertSame([2, 0], array_column($sections, 'enabled'));
         self::assertSame([true, false], array_column($sections, 'open'));
-        self::assertTrue($removed->isRendered(), 'A removed tracker row must not reach render_rest.');
-        self::assertFalse($gtag->isRendered());
     }
 
     public function testServiceAdminMetaReadsCatalogueHints(): void

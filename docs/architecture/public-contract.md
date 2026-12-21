@@ -180,7 +180,7 @@ covered by semver.
 |---|---|
 | Latest minor of the current major | Bug and security fixes |
 | Previous major | Security only, for 12 months after the next major is released |
-| Sylius / PHP / Symfony versions | Those of the continuous integration matrix; support ends when Sylius itself drops a version |
+| Sylius / PHP / Symfony versions | Those of the continuous integration matrix; a Sylius line is dropped, in a minor version, once it no longer receives security fixes ([0038](../adr/0038-sylius-line-dropped-when-its-security-fixes-stop.md)) |
 
 Report security flaws privately - see [SECURITY.md](../../SECURITY.md).
 

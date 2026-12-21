@@ -10,6 +10,13 @@ must therefore be written here before it is released, together with the exact st
 
 `v1.0.0` is the first release: there is nothing to upgrade from yet.
 
+## Compatibility changes within 1.x
+
+- **1.3.0 drops Sylius 2.1**, which no longer receives security fixes: the plugin now requires
+  Sylius 2.2 or later. Composer keeps a Sylius 2.1 shop on the 1.2 line, which gets no further fix,
+  tarteaucitron.js ones included. Upgrade Sylius first, then the plugin; the plugin itself needs
+  nothing else.
+
 ## Library upgrades within 1.x
 
 Run `bin/console assets:install` after `composer update` to publish the new library files, then

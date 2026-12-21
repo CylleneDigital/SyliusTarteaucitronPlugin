@@ -52,3 +52,4 @@ Consequences, Related) and a line in the table below.
 | 0035 | [Twig hooks are prepended by the extension](0035-twig-hooks-prepended-by-the-extension.md) |
 | 0036 | [The plugin does not cap a dependency for an upstream bug](0036-no-dependency-cap-for-an-upstream-bug.md) |
 | 0037 | [The scope stops at the free library's Sylius wiring](0037-scope-limited-to-the-free-library-wiring.md) |
+| 0038 | [A Sylius line is dropped once it no longer receives security fixes](0038-sylius-line-dropped-when-its-security-fixes-stop.md) |
