@@ -20,7 +20,7 @@ Sylius Admin resolves hooks prefixed `cyllene_digital_sylius_tarteaucitron.admin
 |-----------|----------|--------|
 | `cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.header` | `breadcrumbs` | **disabled** |
 | `cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.header.title_block` | `title` | Title template + channel selector |
-| `cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.header.title_block.actions` | `show`, `update`, `cancel` | **disabled** (`show` would fail with a 500 on Sylius 2.1: there is no `configuration` resource) |
+| `cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.header.title_block.actions` | `show`, `update`, `cancel` | **disabled** (the page has no show page, and its own save button) |
 | `cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.header.title_block.actions` | `save` | Custom save button |
 | `cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.form.sections.general` | `default` | **disabled** |
 | `cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.form.sections.general` | `tarteaucitron` | **Plugin form** |

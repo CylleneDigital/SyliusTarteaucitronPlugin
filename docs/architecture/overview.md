@@ -11,7 +11,7 @@ The plugin integrates [tarteaucitron.js](https://tarteaucitron.io/) into Sylius 
 | Component | Version |
 |-----------|---------|
 | PHP | ^8.2 |
-| Sylius | ^2.1 (2.1, 2.2, 2.3) |
+| Sylius | ^2.2 (2.2, 2.3) |
 | Symfony | ^7.4 \|\| ^8.0 (8 with Sylius 2.3+) |
 | Doctrine ORM | ^2.14 \|\| ^3.0 |
 | DoctrineBundle | ^2.13 \|\| ^3.1 (3.x with Symfony 8) |

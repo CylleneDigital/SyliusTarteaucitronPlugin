@@ -203,10 +203,7 @@ final class TarteaucitronAdminRuntime implements RuntimeExtensionInterface
             $definition = $value instanceof TarteaucitronService ? $this->trackerRegistry->getOrNull($value->getType()) : null;
             if (null === $definition) {
                 // Row left by a tracker since removed: nothing to configure (the shop skips it too).
-                // Marked rendered, or the Sylius 2.1 form hook's render_rest prints its bare switch
-                // below the form. Its data stays untouched (TarteaucitronServiceDataMapper).
-                $serviceView->setRendered();
-
+                // Its data stays untouched (TarteaucitronServiceDataMapper).
                 continue;
             }
             $grouped[$definition->getCategory()->value][] = $serviceView;

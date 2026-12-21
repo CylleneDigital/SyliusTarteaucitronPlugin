@@ -37,7 +37,7 @@ visitor data to `tarteaucitron.io` or `logs.tarteaucitron.io`.
 | Component | Versions |
 |---|---|
 | PHP | `^8.2` (Sylius 2.3: `^8.3`; Symfony 8: `^8.4`) |
-| Sylius | `2.1`, `2.2`, `2.3` |
+| Sylius | `2.2`, `2.3` |
 | Symfony | `^7.4`, or `^8.0` with Sylius 2.3 |
 | tarteaucitron.js (vendored) | see `public/tarteaucitron/VERSION` (1.39.0) |
 
@@ -225,7 +225,7 @@ with no service enabled, a channel in two locales with per-locale texts, the ad-
 path) and the back-office services column. The shop and the back office were also walked by hand
 on a test application with two channels, one of them in English and French.
 
-The continuous integration matrix covers Sylius 2.1 to 2.3, PHP 8.2 to 8.5, Symfony 7.4 and 8, on
+The continuous integration matrix covers Sylius 2.2 and 2.3, PHP 8.2 to 8.5, Symfony 7.4 and 8, on
 MySQL, MariaDB and PostgreSQL, every Behat scenario included.
 
 On **MariaDB with DBAL 4**, use Sylius 2.3.1 or later: Sylius 2.3.0 skips its own migrations there

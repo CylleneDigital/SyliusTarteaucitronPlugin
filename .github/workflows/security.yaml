@@ -41,7 +41,7 @@ jobs:
                 run: composer audit --ansi --abandoned=report
 
             # The resolution above takes the newest packages (Sylius 2.3, Symfony 8). PHP 8.2 resolves
-            # the Sylius 2.1 / 2.2 and Symfony 7.4 lines instead, which shops also install.
+            # the Sylius 2.2 and Symfony 7.4 lines instead, which shops also install.
             -
                 name: Audit the PHP 8.2 resolution
                 run: |

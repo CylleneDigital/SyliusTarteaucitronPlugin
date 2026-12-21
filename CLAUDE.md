@@ -10,7 +10,7 @@ Guide for coding agents working on this repository. It complements, without repe
 
 This file only holds what reading the code will not tell you.
 
-The plugin targets Sylius 2.1 to 2.3, Symfony 7.4 and 8 (8 with Sylius 2.3 only), PHP 8.2+. It
+The plugin targets Sylius 2.2 and 2.3, Symfony 7.4 and 8 (8 with Sylius 2.3 only), PHP 8.2+. It
 performs the free, self-hosted tarteaucitron.js install: the library is **vendored**, never loaded
 from a CDN ([0001](docs/adr/0001-library-vendored-and-self-hosted.md)).
 
@@ -54,16 +54,16 @@ The QA commands are in [`CONTRIBUTING.md`](CONTRIBUTING.md). What it does not sa
 ## Known pitfalls
 
 - **Behat 4 reads neither YAML configuration nor annotations.** Hence `behat.dist.php`,
-  `tests/Behat/Resources/suites.php` and `#[Given]` attributes. Sylius 2.1 / 2.2 still declare their
-  own contexts in annotations: CI requires Behat 3 for those lines (`build.yaml`), and the Sylius
-  suites are not imported (2.1 / 2.2 ship them in YAML).
+  `tests/Behat/Resources/suites.php` and `#[Given]` attributes. Sylius 2.2 still declares its
+  own contexts in annotations: CI requires Behat 3 for that line (`build.yaml`), and the Sylius
+  suites are not imported (2.2 ships them in YAML).
 - `tests/TestApplication/config/services_test.php` imports Sylius' Behat services as PHP when the
   file exists (2.3+) and as XML otherwise: Symfony 8 cannot load the XML one.
 - **Sylius 2.3.0 on MariaDB with DBAL 4** skips its own migrations (`isMySql()` is false for
   `MariaDBPlatform`, fixed in 2.3.1 by Sylius#19272), so `sylius_channel` never exists and the
-  plugin migration fails on its foreign key. Sylius 2.1 and 2.2 stay on DBAL 3. The CI MariaDB job
+  plugin migration fails on its foreign key. Sylius 2.2 stays on DBAL 3. The CI MariaDB job
   resolves 2.3.1 or later, declared as such (`serverVersion=11.4.0-MariaDB`).
-- **Sylius 2.1 / 2.2 mappings fail `doctrine/orm` 3.7 validation** (`ShipmentUnit#shipment`). Sylius
+- **Sylius 2.2 mappings fail `doctrine/orm` 3.7 validation** (`ShipmentUnit#shipment`). Sylius
   2.2.11 declares a conflict with ORM 3.7 (Sylius#19251), but it does not protect the 2.2 line:
   without a cap, Composer resolves `~2.2.0` to an older 2.2 (2.2.9) with ORM 3.7. CI caps the ORM
   below 3.7 before Sylius 2.3, the plugin's own constraint stays open
@@ -71,8 +71,8 @@ The QA commands are in [`CONTRIBUTING.md`](CONTRIBUTING.md). What it does not sa
   before 3.7 does not show it.
 - **`tests/TestApplication/package.json` raises `@symfony/stimulus-bridge` to `^4.0.2`**: the test
   application's `preinstall` merges it into its own `package.json`. The 3.x loader requires
-  `webpack/lib/dependencies/LoaderDependency`, gone since webpack 5.112, and the Sylius 2.1 front
-  build fails on it (`yarn install` runs without a lockfile).
+  `webpack/lib/dependencies/LoaderDependency`, gone since webpack 5.112, and a front
+  build that resolves both fails (`yarn install` runs without a lockfile).
 - **`friends-of-behat/symfony-extension` stays at `^2.6.2`**: 2.7 needs PHP 8.3, and Composer
   (CI and Dependabot alike) resolves the PHP 8.2 lines with 2.6.2. Do not raise it to `^2.7` while
   `php` is `^8.2`.
@@ -123,9 +123,6 @@ The QA commands are in [`CONTRIBUTING.md`](CONTRIBUTING.md). What it does not sa
   `cyllene_digital_sylius_tarteaucitron.repository.configuration` id is the alias.
 - **`IDX_TAC_SERVICE_CONFIGURATION` is not redundant** with `uniq_tac_service_type`: the ORM schema
   tool adds the foreign key index first and would recreate it under a generated name (drift).
-- **Orphan service rows** (a tracker removed from the code) are printed by the form hook's
-  `render_rest` on Sylius 2.1 only (2.2 / 2.3 skip them): `groupServicesByCategory()` marks them
-  rendered. Reproducing it needs the 2.1 CI line, a local 2.2 / 2.3 install never shows it.
 
 ## Invariants not to break
 

@@ -23,7 +23,7 @@ portable Schema API calls.
 On MariaDB with DBAL 4 (required by Symfony 8, possible from Sylius 2.3), use Sylius 2.3.1 or
 later. The Sylius 2.3.0 core migrations only recognise MySQL and skip themselves on MariaDB, so
 `sylius_channel` is never created and the plugin migration cannot add its foreign key. Sylius 2.3.1
-recognises MariaDB again; Sylius 2.1 and 2.2 run on DBAL 3, where the MariaDB platform extends the
+recognises MariaDB again; Sylius 2.2 runs on DBAL 3, where the MariaDB platform extends the
 MySQL one.
 
 CI builds the database from the migrations, then:

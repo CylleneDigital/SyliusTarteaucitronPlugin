@@ -11,7 +11,7 @@ use FriendsOfBehat\SymfonyExtension\ServiceContainer\SymfonyExtension;
 use FriendsOfBehat\VariadicExtension\ServiceContainer\VariadicExtension;
 use SyliusLabs\SuiteTagsExtension\ServiceContainer\SuiteTagsExtension;
 
-// Sylius suites are not imported: Sylius 2.1/2.2 ship them in YAML, which Behat 4 no longer reads,
+// Sylius suites are not imported: Sylius 2.2 ships them in YAML, which Behat 4 no longer reads,
 // and the plugin suites only need Sylius contexts as services (tests/TestApplication/config/services_test.php).
 return (new Config([
     'default' => [

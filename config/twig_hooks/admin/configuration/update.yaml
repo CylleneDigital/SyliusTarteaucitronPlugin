@@ -9,8 +9,6 @@ sylius_twig_hooks:
                 template: '@CylleneDigitalSyliusTarteaucitronPlugin/admin/configuration/update/content/header/title_block/title.html.twig'
 
         'cyllene_digital_sylius_tarteaucitron.admin.configuration.update.content.header.title_block.actions':
-            # Sylius 2.1 renders `show` from a `configuration` this page does not have (500); there is
-            # no show page anyway.
             show:
                 enabled: false
             update:
