@@ -179,7 +179,13 @@ The same facts live in several places; change one, change them all:
 - the vendored library version: the `README.md` compatibility table, `docs/images/banner.svg`
   (a `<text>` line, missed by a grep over `*.md`), the "Library limits" heading of
   `docs/domain/init-options.md` (its anchor is linked from `README.md` and this file) and the
-  checksum example in `docs/integration/assets.md`.
+  checksum example in `docs/integration/assets.md`;
+- the supported Sylius versions: `composer.json` (`sylius/sylius`, `sylius/test-application`), the
+  matrix in `.github/workflows/build.yaml` and its copies in `CONTRIBUTING.md` and
+  `docs/testing/unit-tests.md`, the `README.md` compatibility table and "Status" section,
+  `docs/architecture/overview.md`, the same `<text>` line of `docs/images/banner.svg`, and the top of
+  this file. Dropping a line also takes an `UPGRADE.md` entry, and a search for its number in the
+  comments of the code, the workflows and the docs.
 
 ## What does not belong here
 
