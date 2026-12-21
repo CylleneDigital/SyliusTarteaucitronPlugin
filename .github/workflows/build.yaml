@@ -97,6 +97,14 @@ jobs:
                 if: matrix.sylius != '~2.3.0'
                 run: composer require --no-update --no-interaction "doctrine/orm:^2.14 || >=3.0 <3.7"
 
+            # API Platform 5.1 aliases UriVariablesFromIriInterface to the IRI converter Sylius decorates with
+            # a class that does not implement it: the container is invalid. To remove once a Sylius 2.3
+            # release ships Sylius#19440.
+            -
+                name: Keep API Platform below 5.1 on Sylius 2.3
+                if: matrix.sylius == '~2.3.0'
+                run: composer require --dev --no-update --no-interaction "api-platform/metadata:<5.1"
+
             # Sylius 2.1 no longer receives security fixes, and Composer refuses to resolve versions
             # affected by an advisory. The job checks compatibility; it does not run a shop.
             -
