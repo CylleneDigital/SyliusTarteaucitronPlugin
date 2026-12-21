@@ -142,7 +142,8 @@ GitHub workflows:
   Sylius `~2.3.0` / PHP 8.4 / Symfony `^8.0` on MariaDB 11.4 and on PostgreSQL 17. Before Sylius
   2.3, the job requires Behat 3 first: Sylius 2.1 / 2.2 declare their Behat steps in annotations,
   which Behat 4 no longer reads; it also caps `doctrine/orm` below 3.7 there (their mappings fail
-  that version's validation). Each job: unit
+  that version's validation). On Sylius 2.3, it caps API Platform below 5.1, which makes Sylius'
+  container invalid (Sylius#19440). Each job: unit
   tests, `composer validate --strict`, `lint:container`, `lint:twig templates`,
   `doctrine:schema:validate --skip-sync`, plugin migration reverted (`down()`) and replayed,
   migration / mapping drift check, PHPStan, ECS, integration tests, Behat (all scenarios,
