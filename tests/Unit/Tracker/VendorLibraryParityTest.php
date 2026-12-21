@@ -19,7 +19,7 @@ final class VendorLibraryParityTest extends TestCase
         'atinternet' => ['atMore', 'atNoFallback', 'atinternetAlreadyLoaded', 'atinternetSendData'],
         'bingads' => ['bingadsMore', 'bingadsStoreCookies'],
         'criteoonetag' => ['criteoonetagMore'],
-        'facebookpixel' => ['facebookpixelMore'],
+        'facebookpixel' => ['facebookpixelMore', 'facebookpixelOpenBridge'],
         'googleads' => ['googleadsMore'],
         'gtag' => ['gtagCrossdomain', 'gtagMore'],
         'matomo' => ['matomoMore'],

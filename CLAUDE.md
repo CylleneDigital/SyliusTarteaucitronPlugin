@@ -93,7 +93,7 @@ The QA commands are in [`CONTRIBUTING.md`](CONTRIBUTING.md). What it does not sa
   the library builds its panel late; the template creates `tarteaucitron.job` so the library does
   not crash before wiring anything when no service is enabled
   ([0005](docs/adr/0005-shop-snippet-follows-the-official-install.md)). Other library limits:
-  [`docs/domain/init-options.md`](docs/domain/init-options.md#library-limits-tarteaucitronjs-1370).
+  [`docs/domain/init-options.md`](docs/domain/init-options.md#library-limits-tarteaucitronjs-1390).
 - The library only opens the banner when an enabled service needs consent: banner scenarios enable
   `youtube`.
 - **tarteaucitron.js DOM traps for tests**: `#tarteaucitronPersonalize2` is the "accept all"

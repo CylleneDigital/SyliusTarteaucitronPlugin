@@ -106,7 +106,7 @@ Decision: [0013. Choices are stored as strings](../adr/0013-choices-stored-as-st
 Choices are stored as strings; `InitOptionsMapper` emits `'true'` / `'false'` as JavaScript booleans,
 since tarteaucitron.js compares `serviceDefaultState` with `true` / `false` strictly.
 
-## Library limits (tarteaucitron.js 1.37.0)
+## Library limits (tarteaucitron.js 1.39.0)
 
 Decision: [0004. Upstream behaviour is followed, not modelled](../adr/0004-upstream-behaviour-followed-not-modelled.md).
 
