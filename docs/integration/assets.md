@@ -91,7 +91,7 @@ Never copy files by hand: `bin/update-tarteaucitron.sh` takes the **whole** upst
 `css/sylius-fix.css`, and writes `VERSION` plus `SOURCE` (tag, archive URL, archive sha256).
 
 ```bash
-bin/update-tarteaucitron.sh v1.39.0 605de5de21114f39e7ba2db0ed765b58706c3c6b4b6ffd9e4c44eed221caae7d
+bin/update-tarteaucitron.sh v1.40.0 6a4df5222484f5c06b8487ef77c7b68968043cddefb5e0133c8e4a207c6c91c1
 ```
 
 The second argument is optional: when given, the archive is refused if its sha256 differs. The
